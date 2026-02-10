@@ -1,63 +1,138 @@
 <script setup>
+import Logo from './Logo.vue';
+
+const colorFill = "#8C0303";
+const width = 120;
 </script>
 
 <template>
   <nav>
-    <img src="../assets/logo.svg" alt="Logo">
+    <div class="nav-container">
+      <Logo :colorFill="colorFill" :width="width" class="logo" />
 
-    <ul>
-      <li><a href="#">Accueil</a></li>
-      <li><a href="#">Epicerie</a></li>
-      <li><a href="#">Services</a></li>
-    </ul>
+      <ul class="nav-links">
+        <li><a href="#accueil">Accueil</a></li>
+        <li><a href="#epicerie">Epicerie</a></li>
+        <li><a href="#services">Services</a></li>
+      </ul>
 
-    <a class="phone" href="tel:0600000000">06.00.00.00.00</a>
+      <a class="phone-cta" href="tel:0600000000">
+        <span class="phone-icon">📞</span>
+        06.00.00.00.00
+      </a>
+    </div>
   </nav>
 </template>
 
 <style scoped>
-    nav {
-       padding: 1rem;
-       display: flex;
-       justify-content: space-between;
-       align-items: center;
-       color: #222;
-       border-bottom: 1px solid #222;
-       position: sticky;
-       top: 0;
-       z-index: 100;
-       background-color: #fff;
-    }
+nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-index-sticky);
+  background-color: var(--color-bg-cream);
+  border-bottom: var(--border-width-medium) solid var(--color-border-dark);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
 
-    ul {
-        display: flex;
-        list-style: none;
-        gap: 1rem;
-    }
+.nav-container {
+  max-width: var(--container-max-width);
+  margin: 0 auto;
+  padding: var(--space-md) var(--container-padding);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--space-xl);
+}
 
-    li {
-        margin: 0;
-    }
+.logo {
+  flex-shrink: 0;
+}
 
-    a {
-        text-decoration: none;
-        color: #222;
-    }
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: var(--space-xl);
+  margin: 0;
+  padding: 0;
+}
 
-    .phone {
-        color: #fff;
-        background-color: #222;
-        padding: 0.5rem 1rem;
-        border-radius: .5rem;
-        transition: all .3s ease;
-        border: 1px solid transparent;
-    }
+.nav-links li {
+  margin: 0;
+}
 
-    .phone:hover {
-        background-color: #fff;
-        cursor: pointer;
-        color: #222;
-        border: 1px solid #222;
-        transition: all .3s ease;
-    }
+.nav-links a {
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-dark);
+  position: relative;
+  padding-bottom: var(--space-xs);
+  transition: color var(--transition-base);
+}
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--color-primary);
+  transition: width var(--transition-base);
+}
+
+.nav-links a:hover {
+  color: var(--color-accent);
+}
+
+.nav-links a:hover::after {
+  width: 100%;
+}
+
+.phone-cta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-sm);
+  padding: var(--space-sm) var(--space-lg);
+  background-color: var(--color-primary);
+  color: var(--color-text-dark);
+  font-weight: var(--font-weight-bold);
+  border-radius: var(--border-radius-full);
+  border: var(--border-width-medium) solid transparent;
+  transition: all var(--transition-base);
+  white-space: nowrap;
+}
+
+.phone-cta:hover {
+  background-color: var(--color-bg-white);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
+}
+
+.phone-icon {
+  font-size: var(--font-size-lg);
+}
+
+/* Mobile responsive */
+@media (max-width: 767px) {
+  .nav-links {
+    display: none;
+  }
+
+  .nav-container {
+    gap: var(--space-md);
+  }
+
+  .phone-cta {
+    font-size: var(--font-size-sm);
+    padding: var(--space-sm) var(--space-md);
+  }
+}
+
+/* Tablet */
+@media (min-width: 768px) and (max-width: 1023px) {
+  .nav-links {
+    gap: var(--space-md);
+  }
+}
 </style>
