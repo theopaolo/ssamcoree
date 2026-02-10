@@ -1,6 +1,6 @@
 <template>
     <footer>
-        <p>© 2026 SSAM Coree. Tous droits réservés.</p>
+
         <div class="socials">
           <a href="#">Instagram</a>
           <a href="#">whatsapp</a>
