@@ -1,0 +1,6 @@
+@import "./css/reset.css";
+
+body {
+    max-height: 95vw;
+    margin: 0 auto;
+}
